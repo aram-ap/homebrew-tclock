@@ -3,19 +3,21 @@ class Tclock < Formula
 
   desc "TTY-clock-style terminal clock with a countdown to a target time"
   homepage "https://github.com/aram-ap/tclock"
-  url "https://github.com/aram-ap/tclock/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "0d72fb1740deec2e0aaca2afa40e080ae83ddde21d83e754b6d0c25e1bd7b4d2"
+  url "https://github.com/aram-ap/tclock/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "109364ea378f05bafd6fe5ae1ccf3bbb25eba25f308ad868ac3db0570ac1b679"
   license "MIT"
 
   depends_on "python@3.13"
 
   def install
-    system "make", "install", "PREFIX=#{prefix}"
+    system "make", "install-bin", "PREFIX=#{prefix}"
     rewrite_shebang detected_python_shebang, bin/"tclock"
+    generate_completions_from_executable(bin/"tclock", "--completions")
   end
 
   test do
     assert_match "cyan", shell_output("#{bin}/tclock -l")
     assert_match version.to_s, shell_output("#{bin}/tclock --version")
+    assert_match "complete -F _tclock tclock", shell_output("#{bin}/tclock --completions bash")
   end
 end
