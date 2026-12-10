@@ -3,8 +3,8 @@ class Tclock < Formula
 
   desc "TTY-clock-style terminal clock with a countdown to a target time"
   homepage "https://github.com/aram-ap/tclock"
-  url "https://github.com/aram-ap/tclock/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "2e01f9e526d570b21cb93d73fe687b8a0bceb108c6afbc0c17e91f31a8105f40"
+  url "https://github.com/aram-ap/tclock/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "77d8505b72fec00df60c5f39f3b684cb15b04fe84bc2599b1ca9e41be31a69cd"
   license "MIT"
 
   depends_on "python@3.13"
